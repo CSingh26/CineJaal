@@ -1,0 +1,92 @@
+[
+  {
+    "id": "franchise:Q5269743",
+    "entityType": "franchise",
+    "wikidataId": "Q5269743",
+    "name": "Dhoom",
+    "description": "Movie franchise",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q5269743"
+    }
+  },
+  {
+    "id": "franchise:Q5292130",
+    "entityType": "franchise",
+    "wikidataId": "Q5292130",
+    "name": "Don trilogy",
+    "description": "1978-2011 Three films directed by Chandra Barot and Farhan Akhtar",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q5292130"
+    }
+  },
+  {
+    "id": "franchise:Q5358936",
+    "entityType": "franchise",
+    "wikidataId": "Q5358936",
+    "name": "Elements trilogy",
+    "description": "1996-2005 Three films directed by Deepa Mehta",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q5358936"
+    }
+  },
+  {
+    "id": "franchise:Q21001632",
+    "entityType": "franchise",
+    "wikidataId": "Q21001632",
+    "name": "Gangs of Wasseypur",
+    "description": "2012 Hindi film series by Anurag Kashyap",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q21001632"
+    }
+  },
+  {
+    "id": "franchise:Q17010486",
+    "entityType": "franchise",
+    "wikidataId": "Q17010486",
+    "name": "Gangster",
+    "description": "Bollywood crime thriller film series",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q17010486"
+    }
+  },
+  {
+    "id": "franchise:Q30600062",
+    "entityType": "franchise",
+    "wikidataId": "Q30600062",
+    "name": "Jolly LLB",
+    "description": "film series directed by Subhash Kapoor",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q30600062"
+    }
+  },
+  {
+    "id": "franchise:Q18128310",
+    "entityType": "franchise",
+    "wikidataId": "Q18128310",
+    "name": "Munna Bhai",
+    "description": "Indian Hindi film series by Rajkumar Hirani",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q18128310"
+    }
+  },
+  {
+    "id": "franchise:Q27959207",
+    "entityType": "franchise",
+    "wikidataId": "Q27959207",
+    "name": "Sarkar",
+    "description": "series of Indian political drama thriller films directed by Ram Gopal Varma",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q27959207"
+    }
+  },
+  {
+    "id": "franchise:Q109255401",
+    "entityType": "franchise",
+    "wikidataId": "Q109255401",
+    "name": "YRF Spy Universe",
+    "description": "Indian action media franchise",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q109255401"
+    }
+  }
+]

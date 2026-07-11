@@ -1,0 +1,842 @@
+[
+  {
+    "id": "studio:Q434841",
+    "entityType": "production-house",
+    "wikidataId": "Q434841",
+    "name": "20th Century Studios",
+    "description": "American film studio owned by The Walt Disney Company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q434841"
+    }
+  },
+  {
+    "id": "studio:Q2820005",
+    "entityType": "production-house",
+    "wikidataId": "Q2820005",
+    "name": "Aamir Khan Productions",
+    "description": "film production company in India",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q2820005"
+    }
+  },
+  {
+    "id": "studio:Q111262042",
+    "entityType": "production-house",
+    "wikidataId": "Q111262042",
+    "name": "Abhishek Agarwal Arts",
+    "description": "Indian film production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q111262042"
+    }
+  },
+  {
+    "id": "studio:Q16824512",
+    "entityType": "production-house",
+    "wikidataId": "Q16824512",
+    "name": "Ajay Devgn Films",
+    "description": "Indian film production and distribution company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q16824512"
+    }
+  },
+  {
+    "id": "studio:Q16829090",
+    "entityType": "production-house",
+    "wikidataId": "Q16829090",
+    "name": "Anurag Kashyap Films",
+    "description": "Film production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q16829090"
+    }
+  },
+  {
+    "id": "studio:Q138327147",
+    "entityType": "production-house",
+    "wikidataId": "Q138327147",
+    "name": "B62 Studios",
+    "description": "Indian production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q138327147"
+    }
+  },
+  {
+    "id": "studio:Q4849846",
+    "entityType": "production-house",
+    "wikidataId": "Q4849846",
+    "name": "Balaji Motion Pictures",
+    "description": "Indian film production and distribution company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q4849846"
+    }
+  },
+  {
+    "id": "studio:Q22031384",
+    "entityType": "production-house",
+    "wikidataId": "Q22031384",
+    "name": "Cineyug",
+    "description": "Indian entertainment company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q22031384"
+    }
+  },
+  {
+    "id": "studio:Q28154447",
+    "entityType": "production-house",
+    "wikidataId": "Q28154447",
+    "name": "Colour Yellow Productions",
+    "description": "Indian film studio",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q28154447"
+    }
+  },
+  {
+    "id": "studio:Q4411312",
+    "entityType": "production-house",
+    "wikidataId": "Q4411312",
+    "name": "Destination Films",
+    "description": "division of Sony Pictures Entertainment",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q4411312"
+    }
+  },
+  {
+    "id": "studio:Q1207592",
+    "entityType": "production-house",
+    "wikidataId": "Q1207592",
+    "name": "Dharma Productions",
+    "description": "Film production company in India",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q1207592"
+    }
+  },
+  {
+    "id": "studio:Q5306817",
+    "entityType": "production-house",
+    "wikidataId": "Q5306817",
+    "name": "Dreamz Unlimited",
+    "description": "",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q5306817"
+    }
+  },
+  {
+    "id": "studio:Q24905328",
+    "entityType": "production-house",
+    "wikidataId": "Q24905328",
+    "name": "Drishyam Films",
+    "description": "Indian film production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q24905328"
+    }
+  },
+  {
+    "id": "studio:Q851184",
+    "entityType": "production-house",
+    "wikidataId": "Q851184",
+    "name": "Endemol",
+    "description": "Dutch television production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q851184"
+    }
+  },
+  {
+    "id": "studio:Q5395348",
+    "entityType": "production-house",
+    "wikidataId": "Q5395348",
+    "name": "Eros International",
+    "description": "Indian-American film studio",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q5395348"
+    }
+  },
+  {
+    "id": "studio:Q5419397",
+    "entityType": "production-house",
+    "wikidataId": "Q5419397",
+    "name": "Excel Entertainment",
+    "description": "Indian production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q5419397"
+    }
+  },
+  {
+    "id": "studio:Q3072027",
+    "entityType": "production-house",
+    "wikidataId": "Q3072027",
+    "name": "Film City",
+    "description": "film studio in Mumbai in Maharashtra, India",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q3072027"
+    }
+  },
+  {
+    "id": "studio:Q17037236",
+    "entityType": "production-house",
+    "wikidataId": "Q17037236",
+    "name": "Filmkraft Productions Pvt. Ltd",
+    "description": "",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q17037236"
+    }
+  },
+  {
+    "id": "studio:Q64572603",
+    "entityType": "production-house",
+    "wikidataId": "Q64572603",
+    "name": "Fox 2000 Pictures",
+    "description": "American film studio",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q64572603"
+    }
+  },
+  {
+    "id": "studio:Q108770472",
+    "entityType": "production-house",
+    "wikidataId": "Q108770472",
+    "name": "Fox International Productions",
+    "description": "now-defunct international division of 20th Century Fox",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q108770472"
+    }
+  },
+  {
+    "id": "studio:Q16250829",
+    "entityType": "production-house",
+    "wikidataId": "Q16250829",
+    "name": "Friday Filmworks",
+    "description": "Indian film production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q16250829"
+    }
+  },
+  {
+    "id": "studio:Q5529977",
+    "entityType": "production-house",
+    "wikidataId": "Q5529977",
+    "name": "Geetha Arts",
+    "description": "Indian motion picture company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q5529977"
+    }
+  },
+  {
+    "id": "studio:Q17991836",
+    "entityType": "production-house",
+    "wikidataId": "Q17991836",
+    "name": "Grazing Goat Pictures",
+    "description": "Indian Film Production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q17991836"
+    }
+  },
+  {
+    "id": "studio:Q5657167",
+    "entityType": "production-house",
+    "wikidataId": "Q5657167",
+    "name": "Hari Om Entertainment",
+    "description": "Indian film production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q5657167"
+    }
+  },
+  {
+    "id": "studio:Q6000338",
+    "entityType": "production-house",
+    "wikidataId": "Q6000338",
+    "name": "Illuminati Films",
+    "description": "Indian motion picture production, based in Mumbai",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q6000338"
+    }
+  },
+  {
+    "id": "studio:Q17063507",
+    "entityType": "production-house",
+    "wikidataId": "Q17063507",
+    "name": "Image Nation",
+    "description": "production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q17063507"
+    }
+  },
+  {
+    "id": "studio:Q131752348",
+    "entityType": "production-house",
+    "wikidataId": "Q131752348",
+    "name": "Jio Studios",
+    "description": "film production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q131752348"
+    }
+  },
+  {
+    "id": "studio:Q6218076",
+    "entityType": "production-house",
+    "wikidataId": "Q6218076",
+    "name": "John Abraham Entertainment",
+    "description": "",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q6218076"
+    }
+  },
+  {
+    "id": "studio:Q60741007",
+    "entityType": "production-house",
+    "wikidataId": "Q60741007",
+    "name": "Junglee Pictures",
+    "description": "Indian film production and distribution company established in 2014",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q60741007"
+    }
+  },
+  {
+    "id": "studio:Q17067490",
+    "entityType": "production-house",
+    "wikidataId": "Q17067490",
+    "name": "Kaleidoscope Entertainment",
+    "description": "Indian film and TV production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q17067490"
+    }
+  },
+  {
+    "id": "studio:Q17076072",
+    "entityType": "production-house",
+    "wikidataId": "Q17076072",
+    "name": "Lionsgate Films",
+    "description": "American film studio",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q17076072"
+    }
+  },
+  {
+    "id": "studio:Q85783035",
+    "entityType": "production-house",
+    "wikidataId": "Q85783035",
+    "name": "Maddock Films",
+    "description": "Indian film production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q85783035"
+    }
+  },
+  {
+    "id": "studio:Q3537670",
+    "entityType": "production-house",
+    "wikidataId": "Q3537670",
+    "name": "Madras Talkies",
+    "description": "film production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q3537670"
+    }
+  },
+  {
+    "id": "studio:Q15252736",
+    "entityType": "production-house",
+    "wikidataId": "Q15252736",
+    "name": "Mehboob Studio",
+    "description": "Indian film studio and recording studio in Bandra (W), Mumbai, founded in 1942 by a director and producer Mehboob Khan",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q15252736"
+    }
+  },
+  {
+    "id": "studio:Q6933585",
+    "entityType": "production-house",
+    "wikidataId": "Q6933585",
+    "name": "Mukta Arts",
+    "description": "Indian film production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q6933585"
+    }
+  },
+  {
+    "id": "studio:Q3334902",
+    "entityType": "production-house",
+    "wikidataId": "Q3334902",
+    "name": "Nadiadwala Grandson Entertainment",
+    "description": "Indian film production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q3334902"
+    }
+  },
+  {
+    "id": "studio:Q134588659",
+    "entityType": "production-house",
+    "wikidataId": "Q134588659",
+    "name": "Namah Pictures",
+    "description": "Indian film production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q134588659"
+    }
+  },
+  {
+    "id": "studio:Q75533",
+    "entityType": "production-house",
+    "wikidataId": "Q75533",
+    "name": "National Film Development Corporation of India",
+    "description": "Indian government agency to facilitate quality cinema",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q75533"
+    }
+  },
+  {
+    "id": "studio:Q7098995",
+    "entityType": "production-house",
+    "wikidataId": "Q7098995",
+    "name": "Optimystix Entertainment",
+    "description": "Indian television production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q7098995"
+    }
+  },
+  {
+    "id": "studio:Q7121139",
+    "entityType": "production-house",
+    "wikidataId": "Q7121139",
+    "name": "PVR Inox Pictures",
+    "description": "Indian motion picture and distribution company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q7121139"
+    }
+  },
+  {
+    "id": "studio:Q19895072",
+    "entityType": "production-house",
+    "wikidataId": "Q19895072",
+    "name": "Panorama Studios",
+    "description": "Indian film production and distribution company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q19895072"
+    }
+  },
+  {
+    "id": "studio:Q159846",
+    "entityType": "production-house",
+    "wikidataId": "Q159846",
+    "name": "Paramount Pictures",
+    "description": "American film studio, subsidiary of Paramount Global",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q159846"
+    }
+  },
+  {
+    "id": "studio:Q23777917",
+    "entityType": "production-house",
+    "wikidataId": "Q23777917",
+    "name": "Pen India Limited",
+    "description": "an Indian film production and distribution company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q23777917"
+    }
+  },
+  {
+    "id": "studio:Q17082833",
+    "entityType": "production-house",
+    "wikidataId": "Q17082833",
+    "name": "Phantom Films",
+    "description": "Indian production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q17082833"
+    }
+  },
+  {
+    "id": "studio:Q48989713",
+    "entityType": "production-house",
+    "wikidataId": "Q48989713",
+    "name": "Pooja Entertainment",
+    "description": "Indian film production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q48989713"
+    }
+  },
+  {
+    "id": "studio:Q7273750",
+    "entityType": "production-house",
+    "wikidataId": "Q7273750",
+    "name": "R. K. Films",
+    "description": "Film Studio",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q7273750"
+    }
+  },
+  {
+    "id": "studio:Q85795495",
+    "entityType": "production-house",
+    "wikidataId": "Q85795495",
+    "name": "RSVP Movies",
+    "description": "Indian film production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q85795495"
+    }
+  },
+  {
+    "id": "studio:Q7278390",
+    "entityType": "production-house",
+    "wikidataId": "Q7278390",
+    "name": "Raaj Kamal Films International",
+    "description": "Indian film company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q7278390"
+    }
+  },
+  {
+    "id": "studio:Q2723181",
+    "entityType": "production-house",
+    "wikidataId": "Q2723181",
+    "name": "Rajshri Productions",
+    "description": "Indian film production and distribution company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q2723181"
+    }
+  },
+  {
+    "id": "studio:Q24947241",
+    "entityType": "production-house",
+    "wikidataId": "Q24947241",
+    "name": "Rashmi Sharma Telefilms Limited",
+    "description": "",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q24947241"
+    }
+  },
+  {
+    "id": "studio:Q3041294",
+    "entityType": "production-house",
+    "wikidataId": "Q3041294",
+    "name": "RatPac-Dune Entertainment",
+    "description": "American motion picture financing company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q3041294"
+    }
+  },
+  {
+    "id": "studio:Q3349794",
+    "entityType": "production-house",
+    "wikidataId": "Q3349794",
+    "name": "Red Chillies Entertainment",
+    "description": "Indian motion picture production and distribution company, based in Mumbai",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q3349794"
+    }
+  },
+  {
+    "id": "studio:Q3634702",
+    "entityType": "production-house",
+    "wikidataId": "Q3634702",
+    "name": "Reliance Entertainment",
+    "description": "Media and entertainment company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q3634702"
+    }
+  },
+  {
+    "id": "studio:Q16976821",
+    "entityType": "production-house",
+    "wikidataId": "Q16976821",
+    "name": "Rising Sun Films",
+    "description": "Film production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q16976821"
+    }
+  },
+  {
+    "id": "studio:Q7390752",
+    "entityType": "production-house",
+    "wikidataId": "Q7390752",
+    "name": "SLB Films",
+    "description": "",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q7390752"
+    }
+  },
+  {
+    "id": "studio:Q38804939",
+    "entityType": "production-house",
+    "wikidataId": "Q38804939",
+    "name": "Salman Khan Films",
+    "description": "Indian film direction and distribution company established by Salman Khan",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q38804939"
+    }
+  },
+  {
+    "id": "studio:Q953040",
+    "entityType": "production-house",
+    "wikidataId": "Q953040",
+    "name": "Searchlight Pictures",
+    "description": "American film distribution company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q953040"
+    }
+  },
+  {
+    "id": "studio:Q7494074",
+    "entityType": "production-house",
+    "wikidataId": "Q7494074",
+    "name": "Shemaroo Entertainment",
+    "description": "Indian content creator, aggregator and distributor in the media and entertainment industry",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q7494074"
+    }
+  },
+  {
+    "id": "studio:Q7503472",
+    "entityType": "production-house",
+    "wikidataId": "Q7503472",
+    "name": "Shree Ashtavinayak Cine Vision Ltd",
+    "description": "Defunct Indian film production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q7503472"
+    }
+  },
+  {
+    "id": "studio:Q16949665",
+    "entityType": "production-house",
+    "wikidataId": "Q16949665",
+    "name": "Sikhya Entertainment",
+    "description": "Indian film production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q16949665"
+    }
+  },
+  {
+    "id": "studio:Q7394669",
+    "entityType": "production-house",
+    "wikidataId": "Q7394669",
+    "name": "Star China Media",
+    "description": "Media company in Mainland China",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q7394669"
+    }
+  },
+  {
+    "id": "studio:Q5476977",
+    "entityType": "production-house",
+    "wikidataId": "Q5476977",
+    "name": "Star Studio18",
+    "description": "Indian Motion Picture Studio",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q5476977"
+    }
+  },
+  {
+    "id": "studio:Q515869",
+    "entityType": "production-house",
+    "wikidataId": "Q515869",
+    "name": "Starz Entertainment",
+    "description": "Canadian-American entertainment company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q515869"
+    }
+  },
+  {
+    "id": "studio:Q7628112",
+    "entityType": "production-house",
+    "wikidataId": "Q7628112",
+    "name": "StudioCanal UK",
+    "description": "British film distribution subsidary of StudioCanal",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q7628112"
+    }
+  },
+  {
+    "id": "studio:Q7667850",
+    "entityType": "production-house",
+    "wikidataId": "Q7667850",
+    "name": "T-Series",
+    "description": "Indian music record label and film production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q7667850"
+    }
+  },
+  {
+    "id": "studio:Q3523273",
+    "entityType": "production-house",
+    "wikidataId": "Q3523273",
+    "name": "The Walt Disney Company India",
+    "description": "Indian regional subsidiary of the Walt Disney Company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q3523273"
+    }
+  },
+  {
+    "id": "studio:Q25021936",
+    "entityType": "production-house",
+    "wikidataId": "Q25021936",
+    "name": "Thunder Road Pictures",
+    "description": "US film production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q25021936"
+    }
+  },
+  {
+    "id": "studio:Q85809544",
+    "entityType": "production-house",
+    "wikidataId": "Q85809544",
+    "name": "Tiger Baby Films",
+    "description": "Indian film production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q85809544"
+    }
+  },
+  {
+    "id": "studio:Q3529282",
+    "entityType": "production-house",
+    "wikidataId": "Q3529282",
+    "name": "Tips Industries",
+    "description": "Indian music record label and film production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q3529282"
+    }
+  },
+  {
+    "id": "studio:Q3547550",
+    "entityType": "production-house",
+    "wikidataId": "Q3547550",
+    "name": "UTV Motion Pictures",
+    "description": "Indian motion picture company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q3547550"
+    }
+  },
+  {
+    "id": "studio:Q17152303",
+    "entityType": "production-house",
+    "wikidataId": "Q17152303",
+    "name": "VB Pictures",
+    "description": "Indian film production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q17152303"
+    }
+  },
+  {
+    "id": "studio:Q7924434",
+    "entityType": "production-house",
+    "wikidataId": "Q7924434",
+    "name": "Viacom18",
+    "description": "Indian media company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q7924434"
+    }
+  },
+  {
+    "id": "studio:Q7924435",
+    "entityType": "production-house",
+    "wikidataId": "Q7924435",
+    "name": "Viacom18 Studios",
+    "description": "Indian film studio",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q7924435"
+    }
+  },
+  {
+    "id": "studio:Q7929325",
+    "entityType": "production-house",
+    "wikidataId": "Q7929325",
+    "name": "Vijayta Films",
+    "description": "Indian entertainment company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q7929325"
+    }
+  },
+  {
+    "id": "studio:Q3560299",
+    "entityType": "production-house",
+    "wikidataId": "Q3560299",
+    "name": "Vinod Chopra Films",
+    "description": "Indian film production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q3560299"
+    }
+  },
+  {
+    "id": "studio:Q7935953",
+    "entityType": "production-house",
+    "wikidataId": "Q7935953",
+    "name": "Vishesh Films",
+    "description": "Indian Motion Picture Company..",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q7935953"
+    }
+  },
+  {
+    "id": "studio:Q191224",
+    "entityType": "production-house",
+    "wikidataId": "Q191224",
+    "name": "Walt Disney Pictures",
+    "description": "American film studio and a subsidiary of Walt Disney Studios",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q191224"
+    }
+  },
+  {
+    "id": "studio:Q126399",
+    "entityType": "production-house",
+    "wikidataId": "Q126399",
+    "name": "Warner Bros. Entertainment",
+    "description": "American entertainment company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q126399"
+    }
+  },
+  {
+    "id": "studio:Q8016302",
+    "entityType": "production-house",
+    "wikidataId": "Q8016302",
+    "name": "Warner Bros. Pictures",
+    "description": "American film studio",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q8016302"
+    }
+  },
+  {
+    "id": "studio:Q8046161",
+    "entityType": "production-house",
+    "wikidataId": "Q8046161",
+    "name": "Y NOT Studios",
+    "description": "Indian film production company",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q8046161"
+    }
+  },
+  {
+    "id": "studio:Q8046014",
+    "entityType": "production-house",
+    "wikidataId": "Q8046014",
+    "name": "YRF Entertainment",
+    "description": "American production company owned by Yash Raj Films",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q8046014"
+    }
+  },
+  {
+    "id": "studio:Q1696916",
+    "entityType": "production-house",
+    "wikidataId": "Q1696916",
+    "name": "Yash Raj Films",
+    "description": "Indian film studio founded 1970",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q1696916"
+    }
+  },
+  {
+    "id": "studio:Q30635399",
+    "entityType": "production-house",
+    "wikidataId": "Q30635399",
+    "name": "Zee Music Company",
+    "description": "Indian record label",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q30635399"
+    }
+  },
+  {
+    "id": "studio:Q55638217",
+    "entityType": "production-house",
+    "wikidataId": "Q55638217",
+    "name": "Zee Studios",
+    "description": "Indian film production and distribution firm",
+    "sourceUrls": {
+      "wikidata": "https://www.wikidata.org/wiki/Q55638217"
+    }
+  }
+]
