@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
-import { CineJaalApp } from "./CineJaalApp";
+import { CineJaal } from "@/components/CineJaal";
+import { loadMetadata } from "@/lib/cinejaal/dataset";
 
-export const metadata: Metadata = {
-  title: "CineJaal — The interconnected universe of Hindi cinema",
-  description:
-    "Explore more than five decades of Hindi cinema through movies, artists, studios, music, and franchises in one living cinematic graph.",
-};
-
-export default function Home() {
-  return <CineJaalApp />;
+/**
+ * The shell renders on the server with metadata only (3 KB); the graph and
+ * entity files are fetched by the client after first paint so the masthead,
+ * type and era ground are on screen immediately.
+ */
+export default async function Page() {
+  const metadata = await loadMetadata();
+  return <CineJaal metadata={metadata} />;
 }
