@@ -169,6 +169,7 @@ export function GraphCanvas({
 
   const cameraRef = useRef<Camera>({ x: 0, y: 0, zoom: 0.42 });
   const fittedRef = useRef(false);
+  const lastFrameRef = useRef(0);
   const keepOutRef = useRef(keepOut);
   const targetRef = useRef<Camera | null>(null);
   const sizeRef = useRef({ w: 0, h: 0, dpr: 1 });
@@ -338,17 +339,24 @@ export function GraphCanvas({
       const s = sceneRef.current;
       const { focusId: fid, hoverId: hid, pathProgress: progress, showClusterLabels: clusters } = stateRef.current;
 
-      // Ease the camera toward its target.
+      // Ease the camera toward its target, framerate-independently. A fixed
+      // per-frame fraction makes a fly-to take twice as long on a device
+      // running at 30fps; deriving the fraction from elapsed time means the
+      // move lands in the same wall-clock time everywhere.
+      const now = performance.now();
+      const dt = Math.min(64, now - (lastFrameRef.current || now - 16.7));
+      lastFrameRef.current = now;
+
       let animating = false;
       if (target) {
-        const ease = reduceMotion ? 1 : 0.12;
+        const ease = reduceMotion ? 1 : 1 - Math.pow(1 - 0.12, dt / 16.7);
         cam.x += (target.x - cam.x) * ease;
         cam.y += (target.y - cam.y) * ease;
         cam.zoom += (target.zoom - cam.zoom) * ease;
         if (
-          Math.abs(target.x - cam.x) < 0.4 &&
-          Math.abs(target.y - cam.y) < 0.4 &&
-          Math.abs(target.zoom - cam.zoom) < 0.002
+          Math.abs(target.x - cam.x) < 0.6 &&
+          Math.abs(target.y - cam.y) < 0.6 &&
+          Math.abs(target.zoom - cam.zoom) < 0.003
         ) {
           cameraRef.current = { ...target };
           targetRef.current = null;
@@ -357,9 +365,10 @@ export function GraphCanvas({
         }
       }
 
-      // Ease node opacity so filtering reads as a dissolve, not a cut.
+      // Ease node opacity so filtering reads as a dissolve, not a cut — again
+      // on elapsed time, so the dissolve is the same length on any device.
       const alphas = alphaRef.current;
-      const step = reduceMotion ? 1 : 0.14;
+      const step = reduceMotion ? 1 : 1 - Math.pow(1 - 0.14, dt / 16.7);
       for (const node of s.nodes) {
         const current = alphas.get(node.id) ?? 0;
         if (current < 1) {
