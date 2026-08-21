@@ -103,6 +103,9 @@ function measure(ctx: CanvasRenderingContext2D, text: string, font: string): num
   return width;
 }
 
+/** Fixed ladder of cluster-label sizes, so the display face rasterises once each. */
+const CLUSTER_LABEL_SIZES = [13, 16, 19, 23, 27, 32, 38, 44, 51, 58];
+
 const MIN_ZOOM = 0.14;
 const MAX_ZOOM = 7;
 const HIT_RADIUS = 15;
@@ -420,9 +423,15 @@ export function GraphCanvas({
           const screenRadius = (cluster.radius ?? Math.sqrt(cluster.size) * 12) * cam.zoom;
           if (screenRadius < 46) continue;
           const label = cluster.label.toUpperCase();
-          // Quantise the size so the measurement cache actually hits while zooming.
+          // Snap to a size ladder. Every distinct font size makes the browser
+          // shape and rasterise the display face again, and asking for a new
+          // one on each zoom step cost 60–75 ms frames; a dozen sizes rasterise
+          // once and then stay warm.
           const raw = Math.max(13, Math.min(58, (screenRadius * 1.7) / Math.max(label.length * 0.44, 3)));
-          const size = Math.round(raw);
+          const size = CLUSTER_LABEL_SIZES.reduce(
+            (best, candidate) => (Math.abs(candidate - raw) < Math.abs(best - raw) ? candidate : best),
+            CLUSTER_LABEL_SIZES[0],
+          );
           const font = `italic 500 ${size}px ${displayFont}`;
           const boxW = measure(ctx, label, font);
           ctx.font = font;
