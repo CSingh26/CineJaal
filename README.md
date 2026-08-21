@@ -144,13 +144,29 @@ search returns a genuinely shortest path, verified against a reference BFS acros
 120 node pairs, and a continuity check on the era palettes across every decade
 boundary.
 
-`npm run test:e2e` drives the built app in Chromium at desktop and phone sizes:
+`npm run test:e2e` drives the built app in Chromium at desktop and phone sizes.
+Point it at any deployment with `E2E_BASE_URL=https://… npm run test:e2e`.
+It covers:
 dataset integrity, search across all four entity types, focus and expansion,
 filters, timeline scrubbing and graph/timeline synchronisation, era transitions,
 shortest-path correctness (re-derived in the page against a plain BFS), path
 animation, poster rendering, attribution visibility, Commons image credit,
-keyboard navigation, the error state, and a pixel-coverage check that the graph
-has not degenerated into a hairball. Screenshots land in `artifacts/screenshots/`.
+keyboard navigation, the error state, a draw-cost budget, and a tiled structure
+check that the graph still reads as a map — ink spread across a real area, clear
+ground surviving between neighbourhoods, no region packed solid. Screenshots land
+in `artifacts/screenshots/`.
+
+Interaction tests dispatch their own pointer events inside the page rather than
+going through the automation channel, and wait on the renderer's own
+camera-settled signal instead of fixed delays, so they measure the app rather
+than the harness.
+
+Measured on the deployed build, drawing all 460 marks and ~1,700 edges:
+
+| | median | p95 | max |
+| --- | --- | --- | --- |
+| pan | 1.3 ms | 4.2 ms | 6.6 ms |
+| zoom | 1.2 ms | 3.4 ms | 4.0 ms |
 
 ---
 
