@@ -84,35 +84,43 @@ export function CineJaal({ metadata }: { metadata: DatasetMetadata }) {
 
   useEffect(() => {
     let cancelled = false;
-    const steps: Array<[string, string]> = [
-      ["graph", "Reading the relationship graph"],
-      ["movies", "Cataloguing films"],
-      ["people", "Assembling artists"],
-      ["production-houses", "Listing production houses"],
-      ["franchises", "Tracing franchises"],
-    ];
+    // All five files are requested at once — serialising them added a round
+    // trip each for no benefit — and progress is reported as each one lands.
+    const files = [
+      { key: "graph", label: "Reading the relationship graph" },
+      { key: "movies", label: "Cataloguing films" },
+      { key: "people", label: "Assembling artists" },
+      { key: "production-houses", label: "Listing production houses" },
+      { key: "franchises", label: "Tracing franchises" },
+    ] as const;
+
     (async () => {
       try {
         setError(null);
-        setProgress(0.04);
-        const parts: Record<string, unknown> = {};
-        for (let i = 0; i < steps.length; i += 1) {
-          const [file, message] = steps[i];
-          if (cancelled) return;
-          setStatus(message);
-          const response = await fetch(`/data/${file}.json`);
-          if (!response.ok) throw new Error(`${file}.json responded ${response.status}`);
-          parts[file] = await response.json();
-          setProgress(0.06 + ((i + 1) / steps.length) * 0.86);
-        }
+        setProgress(0.05);
+        setStatus("Opening the archive");
+        let landed = 0;
+        const parts = await Promise.all(files.map(async (file) => {
+          const response = await fetch(`/data/${file.key}.json`);
+          if (!response.ok) throw new Error(`${file.key}.json responded ${response.status}`);
+          const payload = await response.json();
+          if (!cancelled) {
+            landed += 1;
+            setStatus(file.label);
+            setProgress(0.05 + (landed / files.length) * 0.85);
+          }
+          return [file.key, payload] as const;
+        }));
         if (cancelled) return;
+
         setStatus("Weaving the jaal");
+        const byKey = Object.fromEntries(parts) as Record<string, unknown>;
         const dataset: Dataset = {
-          graph: parts.graph as Dataset["graph"],
-          movies: parts.movies as Dataset["movies"],
-          people: parts.people as Dataset["people"],
-          productionHouses: parts["production-houses"] as Dataset["productionHouses"],
-          franchises: parts.franchises as Dataset["franchises"],
+          graph: byKey.graph as Dataset["graph"],
+          movies: byKey.movies as Dataset["movies"],
+          people: byKey.people as Dataset["people"],
+          productionHouses: byKey["production-houses"] as Dataset["productionHouses"],
+          franchises: byKey.franchises as Dataset["franchises"],
           metadata,
         };
         const built = buildIndex(dataset);
@@ -453,6 +461,8 @@ export function CineJaal({ metadata }: { metadata: DatasetMetadata }) {
                   onClose={clearFocus}
                   onLocate={jumpTo}
                   onTrace={trace}
+                  depth={focusDepth}
+                  onToggleDepth={() => setFocusDepth((d) => (d === 1 ? 2 : 1))}
                 />
               )}
 

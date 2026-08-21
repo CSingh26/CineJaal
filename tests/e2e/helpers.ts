@@ -5,10 +5,11 @@ export const SHOT_DIR = "artifacts/screenshots";
 /** Wait until the dataset has loaded and the opening animation has settled. */
 export async function boot(page: Page, path = "/") {
   await page.goto(path);
-  await expect(page.locator(".boot")).toHaveAttribute("data-done", "true", { timeout: 60_000 });
+  // Generous: a loaded CI machine parses 3.3 MB of JSON slowly.
+  await expect(page.locator(".boot")).toHaveAttribute("data-done", "true", { timeout: 120_000 });
   await expect(page.locator("canvas")).toBeVisible();
-  // The camera eases into its opening fit; give it time to land.
-  await page.waitForTimeout(1400);
+  // The camera eases into its opening fit; the renderer flags when it lands.
+  await expect(page.locator(".canvas-wrap")).toHaveAttribute("data-camera", "settled", { timeout: 30_000 });
 }
 
 /** Pick an entity through the command palette, exactly as a reader would. */
@@ -22,7 +23,7 @@ export async function search(page: Page, query: string, expected?: string) {
     ? results.filter({ hasText: expected }).first()
     : results.first();
   await target.click();
-  await page.waitForTimeout(900);
+  await expect(page.locator(".canvas-wrap")).toHaveAttribute("data-camera", "settled", { timeout: 30_000 });
 }
 
 export async function shot(page: Page, name: string) {

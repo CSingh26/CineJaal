@@ -680,6 +680,12 @@ export function GraphCanvas({
         if (!perf.__cinejaalDraws) perf.__cinejaalDraws = [];
         perf.__cinejaalDraws.push(performance.now() - drawStarted);
       }
+      // Expose camera settling so the rest of the app — and the end-to-end
+      // tests — can wait for a fly-to instead of guessing at a delay.
+      const settled = targetRef.current ? "moving" : "settled";
+      if (wrapRef.current && wrapRef.current.dataset.camera !== settled) {
+        wrapRef.current.dataset.camera = settled;
+      }
       dirtyRef.current = animating;
       rafRef.current = requestAnimationFrame(tick);
     };
@@ -832,7 +838,7 @@ export function GraphCanvas({
   }, [hitGrid, markDirty, onBackgroundClick, onExpand, onHover, onSelect, toWorld]);
 
   return (
-    <div className="canvas-wrap" ref={wrapRef} data-hover="false" data-grabbing="false">
+    <div className="canvas-wrap" ref={wrapRef} data-hover="false" data-grabbing="false" data-camera="settled">
       <canvas
         ref={canvasRef}
         role="application"

@@ -22,6 +22,9 @@ interface Props {
   onClose: () => void;
   onLocate: (id: string) => void;
   onTrace: (id: string) => void;
+  onToggleDepth: () => void;
+  /** 1 = immediate connections, 2 = two hops out. */
+  depth: number;
 }
 
 function Section({
@@ -97,7 +100,9 @@ function Filmography({
   );
 }
 
-export function DetailRail({ index, id, posterYear, onSelect, onClose, onLocate, onTrace }: Props) {
+export function DetailRail({
+  index, id, posterYear, onSelect, onClose, onLocate, onTrace, onToggleDepth, depth,
+}: Props) {
   const entity = index.entityById.get(id);
   const node = index.nodeById.get(id);
 
@@ -328,6 +333,16 @@ export function DetailRail({ index, id, posterYear, onSelect, onClose, onLocate,
           </button>
           <button type="button" className="action" onClick={() => onTrace(id)}>
             Trace a link <span aria-hidden="true">→</span>
+          </button>
+          <button
+            type="button"
+            className="action"
+            style={{ gridColumn: "1 / -1" }}
+            aria-pressed={depth > 1}
+            onClick={onToggleDepth}
+          >
+            {depth > 1 ? "Collapse to direct links" : "Expand to two degrees"}
+            <span aria-hidden="true">{depth > 1 ? "−" : "+"}</span>
           </button>
         </div>
 

@@ -99,19 +99,32 @@ test.describe("CineJaal", () => {
     await shot(page, "cinejaal-movie-detail");
   });
 
-  test("double-click expands the focused neighbourhood", async ({ page }) => {
+  test("expanding a focus widens the neighbourhood", async ({ page }) => {
     await boot(page);
     await search(page, "sholay", "Sholay");
-    await expect(page.locator(".stage-status")).toContainText("depth");
-    const before = await page.locator(".stage-status").textContent();
-    const canvas = page.locator("canvas");
-    const box = (await canvas.boundingBox())!;
-    // The focused node sits at the centre of the camera after the fly-to.
+    const status = page.locator(".stage-status");
+    await expect(status).toContainText("depth 1");
+    const before = Number(((await status.textContent()) ?? "").match(/(\d+)\s*drawn/)?.[1]);
+
+    // The rail control is the accessible route to the same gesture.
+    await page.getByRole("button", { name: "Expand to two degrees" }).click();
+    await expect(status).toContainText("depth 2");
+    const after = Number(((await status.textContent()) ?? "").match(/(\d+)\s*drawn/)?.[1]);
+    expect(after).toBeGreaterThan(before);
+
+    await page.getByRole("button", { name: "Collapse to direct links" }).click();
+    await expect(status).toContainText("depth 1");
+  });
+
+  test("double-clicking the graph expands the same way", async ({ page }) => {
+    await boot(page);
+    await search(page, "sholay", "Sholay");
+    // Wait for the fly-to to land, otherwise the focused node is not yet at the
+    // centre of the canvas and the double-click lands on empty ground.
+    await expect(page.locator(".canvas-wrap")).toHaveAttribute("data-camera", "settled");
+    const box = (await page.locator("canvas").boundingBox())!;
     await page.mouse.dblclick(box.x + box.width / 2, box.y + box.height / 2);
-    await page.waitForTimeout(700);
-    const after = await page.locator(".stage-status").textContent();
-    expect(after).not.toBe(before);
-    expect(after).toContain("depth 2");
+    await expect(page.locator(".stage-status")).toContainText("depth 2");
   });
 
   test("filters narrow the graph", async ({ page }) => {
@@ -326,6 +339,9 @@ test.describe("CineJaal", () => {
 
   test("the graph is not an unreadable hairball", async ({ page }) => {
     await boot(page);
+    // Sample only once the opening fly-to has landed, so the reading is of the
+    // finished map rather than a frame mid-animation.
+    await expect(page.locator(".canvas-wrap")).toHaveAttribute("data-camera", "settled");
     const stats = await page.evaluate(() => {
       const canvas = document.querySelector("canvas") as HTMLCanvasElement;
       const ctx = canvas.getContext("2d")!;
