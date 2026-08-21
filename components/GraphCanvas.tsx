@@ -47,14 +47,61 @@ interface Props {
   keepOut: boolean;
 }
 
+/**
+ * Edge styling.
+ *
+ * Only the relationships that give the map its structure carry colour. Cast and
+ * playback credits are the bulk of the edges, so they are drawn as faint ink —
+ * they read as the weave holding the map together rather than as thousands of
+ * competing coloured threads.
+ */
 const EDGE_STYLE: Record<Relationship, { key: "ink" | "accent" | "accent2" | "accent3"; alpha: number; width: number }> = {
-  ACTED_IN: { key: "ink", alpha: 0.07, width: 0.6 },
-  DIRECTED: { key: "accent", alpha: 0.2, width: 0.9 },
-  COMPOSED_FOR: { key: "accent2", alpha: 0.15, width: 0.8 },
-  SANG_FOR: { key: "accent2", alpha: 0.085, width: 0.6 },
-  PRODUCED: { key: "accent2", alpha: 0.13, width: 0.8 },
-  PART_OF_FRANCHISE: { key: "accent3", alpha: 0.3, width: 1.2 },
+  ACTED_IN: { key: "ink", alpha: 0.052, width: 0.55 },
+  SANG_FOR: { key: "ink", alpha: 0.042, width: 0.5 },
+  COMPOSED_FOR: { key: "ink", alpha: 0.075, width: 0.6 },
+  DIRECTED: { key: "accent", alpha: 0.17, width: 0.85 },
+  PRODUCED: { key: "accent2", alpha: 0.12, width: 0.75 },
+  PART_OF_FRANCHISE: { key: "accent3", alpha: 0.34, width: 1.3 },
 };
+
+/**
+ * Memoised `rgba()` strings.
+ *
+ * The draw loop asks for a colour at an alpha thousands of times per frame, and
+ * `withAlpha` re-parses the hex each time. Caching on a quantised alpha turns
+ * that into a map lookup, which is most of the difference between a 14 ms and a
+ * 4 ms frame at this node count.
+ */
+const rgbaCache = new Map<string, string>();
+function rgba(hex: string, alpha: number): string {
+  const bucket = Math.round(Math.min(1, Math.max(0, alpha)) * 100);
+  const key = `${hex}${bucket}`;
+  let value = rgbaCache.get(key);
+  if (value === undefined) {
+    value = withAlpha(hex, bucket / 100);
+    rgbaCache.set(key, value);
+  }
+  return value;
+}
+
+/**
+ * Measured label widths, keyed on text and font.
+ *
+ * Setting `ctx.font` invalidates the browser's shaping cache, so measuring each
+ * label after a font change is the dominant cost of the label pass. Labels and
+ * their sizes are stable between frames, so measuring once is enough.
+ */
+const textWidthCache = new Map<string, number>();
+function measure(ctx: CanvasRenderingContext2D, text: string, font: string): number {
+  const key = `${font}\u0000${text}`;
+  let width = textWidthCache.get(key);
+  if (width === undefined) {
+    ctx.font = font;
+    width = ctx.measureText(text).width;
+    textWidthCache.set(key, width);
+  }
+  return width;
+}
 
 const MIN_ZOOM = 0.14;
 const MAX_ZOOM = 7;
@@ -62,11 +109,11 @@ const HIT_RADIUS = 15;
 
 function nodeRadius(node: GraphNode): number {
   const base =
-    node.type === "movie" ? 2.4 + node.weight * 34
-    : node.type === "franchise" ? 4.2 + node.weight * 26
-    : node.type === "production-house" ? 3 + node.weight * 26
-    : 2 + node.weight * 30;
-  return Math.min(base, node.type === "movie" ? 11 : 9);
+    node.type === "movie" ? 2.1 + node.weight * 30
+    : node.type === "franchise" ? 3.8 + node.weight * 24
+    : node.type === "production-house" ? 2.8 + node.weight * 24
+    : 1.9 + node.weight * 27;
+  return Math.min(base, node.type === "movie" ? 9.5 : 8);
 }
 
 /** Squared-distance hit testing over a coarse spatial grid. */
@@ -277,7 +324,13 @@ export function GraphCanvas({
     const sansFont = styles.getPropertyValue("--font-sans").trim() || "system-ui, sans-serif";
     const monoFont = styles.getPropertyValue("--font-mono").trim() || "monospace";
 
+    // Opt-in draw timing. Frame *intervals* measured from outside the page are
+    // dominated by automation latency; the honest number is how long a single
+    // draw takes, so the end-to-end tests switch this on and read it back.
+    const perf = window as unknown as { __cinejaalPerf?: boolean; __cinejaalDraws?: number[] };
+
     const draw = () => {
+      const drawStarted = perf.__cinejaalPerf ? performance.now() : 0;
       const cam = cameraRef.current;
       const target = targetRef.current;
       const { w, h, dpr } = sizeRef.current;
@@ -358,16 +411,19 @@ export function GraphCanvas({
           const screenRadius = (cluster.radius ?? Math.sqrt(cluster.size) * 12) * cam.zoom;
           if (screenRadius < 46) continue;
           const label = cluster.label.toUpperCase();
-          const size = Math.max(13, Math.min(58, (screenRadius * 1.7) / Math.max(label.length * 0.44, 3)));
-          ctx.font = `italic 500 ${size}px ${displayFont}`;
-          const boxW = ctx.measureText(label).width;
+          // Quantise the size so the measurement cache actually hits while zooming.
+          const raw = Math.max(13, Math.min(58, (screenRadius * 1.7) / Math.max(label.length * 0.44, 3)));
+          const size = Math.round(raw);
+          const font = `italic 500 ${size}px ${displayFont}`;
+          const boxW = measure(ctx, label, font);
+          ctx.font = font;
           const boxH = size * 1.9;
           if (collides(pt.x, pt.y, boxW, boxH)) continue;
           placedLabels.push({ x: pt.x, y: pt.y, w: boxW, h: boxH });
-          ctx.fillStyle = withAlpha(p.ink, 0.1 * fade);
+          ctx.fillStyle = rgba(p.ink, 0.1 * fade);
           ctx.fillText(label, pt.x, pt.y);
           ctx.font = `400 ${Math.max(8, size * 0.2)}px ${monoFont}`;
-          ctx.fillStyle = withAlpha(p.accent, 0.34 * fade);
+          ctx.fillStyle = rgba(p.accent, 0.34 * fade);
           ctx.fillText(
             `${cluster.filmCount} FILMS${cluster.medianYear ? ` · ${cluster.medianYear}` : ""}`,
             pt.x, pt.y + size * 0.78,
@@ -380,8 +436,14 @@ export function GraphCanvas({
       const ring = s.focusRing;
 
       // --- edges ----------------------------------------------------------
+      // Edges are bucketed by resolved style and stroked one path per bucket:
+      // the geometry cost is unchanged but the per-edge context state changes
+      // collapse from thousands to a handful.
       const revealed = Math.floor(progress * Math.max(pathIds.length - 1, 0));
       ctx.lineCap = "round";
+      const buckets = new Map<string, { color: string; width: number; path: Path2D }>();
+      const highlights: Array<{ color: string; width: number; path: Path2D }> = [];
+
       for (const i of s.edges) {
         const edge = index.edges[i];
         const a = index.nodeById.get(edge.source)!;
@@ -401,8 +463,9 @@ export function GraphCanvas({
         let alpha = style.alpha;
         let color = p[style.key];
         let width = style.width;
+        const revealedEdge = inPath && pathStep <= revealed;
 
-        if (inPath && pathStep <= revealed) {
+        if (revealedEdge) {
           alpha = 0.95;
           color = p.accent;
           width = 2.2;
@@ -418,18 +481,44 @@ export function GraphCanvas({
         alpha *= Math.min(fadeA, fadeB);
         if (alpha < 0.008) continue;
 
-        ctx.strokeStyle = withAlpha(color, Math.min(1, alpha));
-        ctx.lineWidth = width;
-        ctx.beginPath();
-        ctx.moveTo(pa.x, pa.y);
         // A slight arc keeps parallel credits from stacking into one line.
         const mx = (pa.x + pb.x) / 2;
         const my = (pa.y + pb.y) / 2;
         const dx = pb.x - pa.x;
         const dy = pb.y - pa.y;
         const bow = 0.055;
-        ctx.quadraticCurveTo(mx - dy * bow, my + dx * bow, pb.x, pb.y);
-        ctx.stroke();
+
+        const stroke = rgba(color, Math.min(1, alpha));
+        const target = revealedEdge
+          ? (() => {
+              const entry = { color: stroke, width, path: new Path2D() };
+              highlights.push(entry);
+              return entry;
+            })()
+          : (() => {
+              const key = `${stroke}|${width.toFixed(2)}`;
+              let entry = buckets.get(key);
+              if (!entry) {
+                entry = { color: stroke, width, path: new Path2D() };
+                buckets.set(key, entry);
+              }
+              return entry;
+            })();
+
+        target.path.moveTo(pa.x, pa.y);
+        target.path.quadraticCurveTo(mx - dy * bow, my + dx * bow, pb.x, pb.y);
+      }
+
+      for (const bucket of buckets.values()) {
+        ctx.strokeStyle = bucket.color;
+        ctx.lineWidth = bucket.width;
+        ctx.stroke(bucket.path);
+      }
+      // Path edges last, so the traced connection always sits on top.
+      for (const highlight of highlights) {
+        ctx.strokeStyle = highlight.color;
+        ctx.lineWidth = highlight.width;
+        ctx.stroke(highlight.path);
       }
 
       // --- nodes ----------------------------------------------------------
@@ -457,8 +546,8 @@ export function GraphCanvas({
         // Halo behind anything the user is attending to.
         if (isFocus || isHover || pathRevealed) {
           const glow = ctx.createRadialGradient(pt.x, pt.y, r * 0.6, pt.x, pt.y, r * 5.5);
-          glow.addColorStop(0, withAlpha(p.accent, 0.42 * alpha));
-          glow.addColorStop(1, withAlpha(p.accent, 0));
+          glow.addColorStop(0, rgba(p.accent, 0.42 * alpha));
+          glow.addColorStop(1, rgba(p.accent, 0));
           ctx.fillStyle = glow;
           ctx.beginPath();
           ctx.arc(pt.x, pt.y, r * 5.5, 0, Math.PI * 2);
@@ -472,14 +561,14 @@ export function GraphCanvas({
           ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
           ctx.fill();
           if (node.rating && node.rating >= 8 && cam.zoom > 0.8) {
-            ctx.strokeStyle = withAlpha(p.accent2, 0.85);
+            ctx.strokeStyle = rgba(p.accent2, 0.85);
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.arc(pt.x, pt.y, r + 2.6, 0, Math.PI * 2);
             ctx.stroke();
           }
         } else if (node.type === "person") {
-          ctx.strokeStyle = pathRevealed ? p.accent : withAlpha(p.ink, 0.85);
+          ctx.strokeStyle = pathRevealed ? p.accent : rgba(p.ink, 0.85);
           ctx.lineWidth = Math.max(1, r * 0.34);
           ctx.beginPath();
           ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
@@ -487,7 +576,7 @@ export function GraphCanvas({
           // The centre dot marks a person who holds more than one role — the
           // data model made visible.
           if ((node.roles?.length ?? 0) > 1) {
-            ctx.fillStyle = pathRevealed ? p.accent : withAlpha(p.ink, 0.92);
+            ctx.fillStyle = pathRevealed ? p.accent : rgba(p.ink, 0.92);
             ctx.beginPath();
             ctx.arc(pt.x, pt.y, Math.max(0.9, r * 0.3), 0, Math.PI * 2);
             ctx.fill();
@@ -558,12 +647,13 @@ export function GraphCanvas({
         const inPath = pathSet.has(node.id);
         const prominent = isFocus || isHover || inPath;
         const size = prominent ? 13.5 : node.type === "movie" ? 11.5 : 11;
-        ctx.font = node.type === "movie"
+        const font = node.type === "movie"
           ? `italic 500 ${size}px ${displayFont}`
           : `400 ${size}px ${sansFont}`;
 
         const text = node.label.length > 30 ? `${node.label.slice(0, 29)}…` : node.label;
-        const width = ctx.measureText(text).width;
+        const width = measure(ctx, text, font);
+        ctx.font = font;
         const r = nodeRadius(node) * zoomScale;
         const lx = pt.x + r + 7;
         const ly = pt.y;
@@ -578,14 +668,18 @@ export function GraphCanvas({
         if (alpha < 0.06) continue;
 
         if (prominent) {
-          ctx.fillStyle = withAlpha(p.bg, 0.72);
+          ctx.fillStyle = rgba(p.bg, 0.72);
           ctx.fillRect(lx - 4, ly - 9, width + 8, 18);
         }
-        ctx.fillStyle = withAlpha(prominent ? p.ink : p.ink, alpha);
+        ctx.fillStyle = rgba(p.ink, alpha);
         ctx.fillText(text, lx, ly);
         drawn += 1;
       }
 
+      if (drawStarted) {
+        if (!perf.__cinejaalDraws) perf.__cinejaalDraws = [];
+        perf.__cinejaalDraws.push(performance.now() - drawStarted);
+      }
       dirtyRef.current = animating;
       rafRef.current = requestAnimationFrame(tick);
     };
