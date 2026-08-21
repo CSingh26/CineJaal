@@ -337,57 +337,102 @@ test.describe("CineJaal", () => {
     await shot(page, "cinejaal-person-detail");
   });
 
-  test("the graph is not an unreadable hairball", async ({ page }) => {
+  test("the graph reads as structure, not a hairball", async ({ page }) => {
     await boot(page);
-    // Sample only once the opening fly-to has landed, so the reading is of the
-    // finished map rather than a frame mid-animation.
     await expect(page.locator(".canvas-wrap")).toHaveAttribute("data-camera", "settled");
+
     const stats = await page.evaluate(() => {
       const canvas = document.querySelector("canvas") as HTMLCanvasElement;
       const ctx = canvas.getContext("2d")!;
       const { width, height } = canvas;
       const data = ctx.getImageData(0, 0, width, height).data;
-      let lit = 0;
-      let total = 0;
-      for (let i = 0; i < data.length; i += 4 * 7) {
-        total += 1;
-        const luma = 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2];
-        if (luma > 42) lit += 1;
+
+      // Tile the plate and measure how much ink each tile carries. A hairball
+      // saturates every tile it touches; a structured map leaves clear ground
+      // between neighbourhoods and never fills a tile solid.
+      const tile = 48;
+      const cols = Math.floor(width / tile);
+      const rows = Math.floor(height / tile);
+      const tiles: number[] = [];
+      for (let ty = 0; ty < rows; ty += 1) {
+        for (let tx = 0; tx < cols; tx += 1) {
+          let lit = 0;
+          let total = 0;
+          for (let y = ty * tile; y < (ty + 1) * tile; y += 3) {
+            for (let x = tx * tile; x < (tx + 1) * tile; x += 3) {
+              const i = (y * width + x) * 4;
+              const luma = 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2];
+              total += 1;
+              if (luma > 42) lit += 1;
+            }
+          }
+          tiles.push(total ? lit / total : 0);
+        }
       }
-      return { coverage: lit / total };
+      const inked = tiles.filter((t) => t > 0.01);
+      return {
+        tiles: tiles.length,
+        inkedShare: inked.length / tiles.length,
+        clearShare: tiles.filter((t) => t <= 0.01).length / tiles.length,
+        densest: Math.max(...tiles),
+        meanInked: inked.length ? inked.reduce((a, b) => a + b, 0) / inked.length : 0,
+      };
     });
-    // A hairball saturates the plate. Real structure leaves the ground visible.
-    expect(stats.coverage).toBeGreaterThan(0.02);
-    expect(stats.coverage).toBeLessThan(0.45);
+
+    // Something is drawn, across a real area of the plate.
+    expect(stats.inkedShare).toBeGreaterThan(0.15);
+    // Clear ground survives between neighbourhoods.
+    expect(stats.clearShare).toBeGreaterThan(0.2);
+    // No region is packed solid.
+    expect(stats.densest).toBeLessThan(0.75);
+    expect(stats.meanInked).toBeLessThan(0.4);
     await shot(page, "cinejaal-graph-desktop");
   });
 
   test("drawing the full graph stays inside a frame budget", async ({ page }) => {
     await boot(page);
-    const canvas = page.locator("canvas");
-    const box = (await canvas.boundingBox())!;
 
-    await page.evaluate(() => {
-      (window as unknown as { __cinejaalPerf: boolean }).__cinejaalPerf = true;
-      (window as unknown as { __cinejaalDraws: number[] }).__cinejaalDraws = [];
+    // The drag is dispatched inside the page rather than through the automation
+    // channel: 40 CDP round trips would otherwise dominate the measurement and
+    // make it a test of the harness rather than of the renderer.
+    const draws = await page.evaluate(async () => {
+      const perf = window as unknown as { __cinejaalPerf: boolean; __cinejaalDraws: number[] };
+      perf.__cinejaalPerf = true;
+      perf.__cinejaalDraws = [];
+
+      const canvas = document.querySelector("canvas") as HTMLCanvasElement;
+      const rect = canvas.getBoundingClientRect();
+      const send = (type: string, x: number, y: number, extra: Record<string, unknown> = {}) => {
+        canvas.dispatchEvent(new PointerEvent(type, {
+          bubbles: true, cancelable: true, pointerId: 1, pointerType: "mouse",
+          clientX: x, clientY: y, buttons: type === "pointerup" ? 0 : 1, ...extra,
+        }));
+      };
+      const frame = () => new Promise((r) => requestAnimationFrame(r));
+
+      let x = rect.left + rect.width * 0.72;
+      const y = rect.top + rect.height * 0.5;
+      send("pointerdown", x, y);
+      for (let i = 0; i < 40; i += 1) {
+        x -= 9;
+        send("pointermove", x, y + Math.sin(i / 4) * 34);
+        await frame();
+      }
+      send("pointerup", x, y);
+
+      // And a zoom, which redraws at the densest label budget.
+      for (let i = 0; i < 12; i += 1) {
+        canvas.dispatchEvent(new WheelEvent("wheel", {
+          bubbles: true, cancelable: true, deltaY: -120,
+          clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2,
+        }));
+        await frame();
+      }
+      for (let i = 0; i < 20; i += 1) await frame();
+      return perf.__cinejaalDraws;
     });
 
-    // Drag across the whole map, then zoom, forcing a redraw every frame.
-    await page.mouse.move(box.x + box.width * 0.7, box.y + box.height * 0.5);
-    await page.mouse.down();
-    for (let i = 0; i < 30; i += 1) {
-      await page.mouse.move(
-        box.x + box.width * 0.7 - i * 9,
-        box.y + box.height * 0.5 + Math.sin(i / 4) * 30,
-      );
-    }
-    await page.mouse.up();
-    await page.getByRole("button", { name: "Zoom in" }).click();
-    await page.waitForTimeout(900);
-
-    const draws = await page.evaluate(
-      () => (window as unknown as { __cinejaalDraws: number[] }).__cinejaalDraws);
-    expect(draws.length).toBeGreaterThan(25);
+    expect(draws.length).toBeGreaterThan(30);
     const sorted = [...draws].sort((a, b) => a - b);
     const median = sorted[Math.floor(sorted.length / 2)];
     const p95 = sorted[Math.floor(sorted.length * 0.95)];
