@@ -31,6 +31,7 @@ export function TimelineBar({
   index, palette, year, mode, windowSize, histogram, activeYears, onYearChange, onModeChange,
 }: Props) {
   const trackRef = useRef<HTMLDivElement>(null);
+  const plotRef = useRef<HTMLDivElement>(null);
   const draggingRef = useRef(false);
   const span = index.maxYear - index.minYear;
   const peak = Math.max(...histogram, 1);
@@ -38,9 +39,12 @@ export function TimelineBar({
   const ratio = (value: number) => (value - index.minYear) / span;
 
   const setFromClientX = useCallback((clientX: number) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const rect = track.getBoundingClientRect();
+    // Map against the plot, not the padded track: the handle is positioned
+    // inside the plot, so measuring the track made a click land a year or two
+    // off from where the reader pressed.
+    const plot = plotRef.current;
+    if (!plot) return;
+    const rect = plot.getBoundingClientRect();
     const t = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
     onYearChange(Math.round(index.minYear + t * span));
   }, [index.minYear, onYearChange, span]);
@@ -131,7 +135,7 @@ export function TimelineBar({
           ))}
         </div>
 
-        <div className="timeline-plot">
+        <div className="timeline-plot" ref={plotRef}>
           {windowStyle && <div className="timeline-window" style={windowStyle} />}
           <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
             {/* Era bands, tinted with each era's own accent */}

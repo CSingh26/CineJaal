@@ -38,20 +38,27 @@ export function eraToken(page: Page, token: string) {
   );
 }
 
-/** Drag the timeline scrubber to a target year. */
+/**
+ * Move the timeline scrubber to a target year.
+ *
+ * Dispatched inside the page rather than through the automation channel: the
+ * scrub-heavy tests otherwise spend their whole budget on CDP round trips.
+ */
 export async function scrubTo(page: Page, year: number) {
-  const track = page.locator(".timeline-track");
-  const box = (await track.boundingBox())!;
-  const min = 1970;
-  const max = 2026;
-  const t = (year - min) / (max - min);
-  // The plot is inset from the track by its horizontal padding.
-  const pad = 26;
-  const x = box.x + pad + (box.width - pad * 2) * t;
-  const y = box.y + box.height / 2;
-  await page.mouse.move(x, y);
-  await page.mouse.down();
-  await page.mouse.move(x, y, { steps: 4 });
-  await page.mouse.up();
-  await page.waitForTimeout(700);
+  await page.evaluate((target) => {
+    const track = document.querySelector(".timeline-track") as HTMLElement;
+    const plot = document.querySelector(".timeline-plot") as HTMLElement;
+    const rect = plot.getBoundingClientRect();
+    const t = (target - 1970) / (2026 - 1970);
+    const x = rect.left + rect.width * t;
+    const y = rect.top + rect.height / 2;
+    track.dispatchEvent(new PointerEvent("pointerdown", {
+      bubbles: true, cancelable: true, pointerId: 1, pointerType: "mouse",
+      clientX: x, clientY: y, buttons: 1,
+    }));
+    window.dispatchEvent(new PointerEvent("pointerup", {
+      bubbles: true, pointerId: 1, pointerType: "mouse", clientX: x, clientY: y,
+    }));
+  }, year);
+  await expect(page.locator(".timeline-track")).toHaveAttribute("aria-valuenow", String(year));
 }
